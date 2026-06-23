@@ -14,8 +14,9 @@ export function VitalsList({ vitals, onDelete, onEdit, onRefresh, refreshing }: 
     <FlatList
       data={vitals}
       keyExtractor={v => String(v.id)}
+      contentContainerStyle={s.list}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-      ListEmptyComponent={<Text style={s.empty}>No records yet.</Text>}
+      ListEmptyComponent={<View style={s.emptyWrap}><Text style={s.empty}>No records yet.</Text></View>}
       renderItem={({ item: v }) => (
         <View style={s.row}>
           <Text style={s.label}>{v.label}</Text>
@@ -44,6 +45,8 @@ export function VitalsList({ vitals, onDelete, onEdit, onRefresh, refreshing }: 
 }
 
 const s = StyleSheet.create({
+  list:       { flexGrow:1},
+  emptyWrap:  { flex: 0.7, alignItems: 'center', justifyContent: 'center' },
   empty:      { textAlign: 'center', marginTop: 32, color: '#888' },
   row:        { padding: 12, borderBottomWidth: 1, borderBottomColor: '#eee' },
   label:      { fontWeight: 'bold' },
