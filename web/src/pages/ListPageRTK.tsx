@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { useVitalsRTK } from '../hooks/useVitalsRTK'
 import { VitalsList } from '../components/VitalsList'
 import { StatsPanel } from '../components/StatsPanel'
@@ -15,6 +15,7 @@ export function ListPageRTK({ onAdd, onEdit }: Props) {
   const [order, setOrder]   = useState<'asc' | 'desc'>('desc')
 
   const { data, stats, isLoading, isError, error, remove, refetch } = useVitalsRTK({ search, sortBy, order })
+  const handleDelete = useCallback((id: number) => void remove(id), [remove])
 
   if (isLoading) return <p>Loading...</p>
   if (isError)   return <p style={{ color: 'red' }}>{(error as Error)?.message ?? 'Error'}</p>
@@ -43,7 +44,7 @@ export function ListPageRTK({ onAdd, onEdit }: Props) {
         </select>
       </div>
       <StatsPanel stats={stats} />
-      <VitalsList vitals={data} onDelete={id => void remove(id)} onEdit={onEdit} />
+      <VitalsList vitals={data} onDelete={handleDelete} onEdit={onEdit} />
     </div>
   )
 }

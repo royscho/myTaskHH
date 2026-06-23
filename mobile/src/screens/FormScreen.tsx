@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { View, Text, StyleSheet, Alert } from 'react-native'
 import { NativeStackScreenProps } from '@react-navigation/native-stack'
 import { RootStackParamList } from '../../App'
@@ -10,6 +11,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Form'>
 export function FormScreen({ route, navigation }: Props) {
   const vital = route.params?.vital ?? null
   const { create, update } = useVitals()
+
+  const handleCancel = useCallback(() => navigation.goBack(), [navigation])
 
   const handleSubmit = async (data: VitalBody) => {
     try {
@@ -30,7 +33,7 @@ export function FormScreen({ route, navigation }: Props) {
       <VitalsForm
         initial={vital}
         onSubmit={handleSubmit}
-        onCancel={() => navigation.goBack()}
+        onCancel={handleCancel}
       />
     </View>
   )

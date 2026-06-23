@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useCallback, useState } from 'react'
 import { useVitals } from '../hooks/useVitals'
 import { filterByNotes, sortVitals, formatVitals, computeStats } from '../utils/vitalsOps'
 import { VitalsList } from '../components/VitalsList'
@@ -16,7 +16,8 @@ export function ListPage({ onAdd, onEdit }: Props) {
   const [sortBy, setSortBy] = useState<'date' | 'bpm'>('date')
   const [order, setOrder]   = useState<'asc' | 'desc'>('desc')
 
-  const stats     = useMemo(() => computeStats(data), [data]) 
+  const stats      = useMemo(() => computeStats(data), [data])
+  const handleDelete = useCallback((id: number) => void remove(id), [remove])
   const filtered  = useMemo(() => search ? filterByNotes(data, search) : data, [data, search])
   const sorted    = useMemo(() => sortVitals(filtered, sortBy, order), [filtered, sortBy, order])
   const formatted = useMemo(() => formatVitals(sorted), [sorted])
@@ -48,7 +49,7 @@ export function ListPage({ onAdd, onEdit }: Props) {
         </select>
       </div>
       <StatsPanel stats={stats} />
-      <VitalsList vitals={formatted} onDelete={id => void remove(id)} onEdit={onEdit} />
+      <VitalsList vitals={formatted} onDelete={handleDelete} onEdit={onEdit} />
     </div>
   )
 }

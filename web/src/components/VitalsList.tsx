@@ -1,9 +1,10 @@
 import { Vital } from '../types'
+import { VitalItem } from './VitalItem'
 
 interface Props {
-  vitals: Vital[]
+  vitals:   Vital[]
   onDelete: (id: number) => void
-  onEdit: (vital: Vital) => void
+  onEdit:   (vital: Vital) => void
 }
 
 export function VitalsList({ vitals, onDelete, onEdit }: Props) {
@@ -11,18 +12,7 @@ export function VitalsList({ vitals, onDelete, onEdit }: Props) {
   return (
     <ul style={{ listStyle: 'none', padding: 0 }}>
       {vitals.map(v => (
-        <li key={v.id} style={{ borderBottom: '1px solid #ccc', padding: '8px 0' }}>
-          <strong>{v.label}</strong>
-          {' | '}{v.systolic}/{v.diastolic} mmHg
-          {v.notes && <span style={{ color: '#666' }}> | {v.notes}</span>}
-          <button onClick={() => onEdit(v)} style={{ marginLeft: 8 }}>Edit</button>
-          <button
-            onClick={() => { if (window.confirm('Delete this record?')) onDelete(v.id) }}
-            style={{ marginLeft: 4 }}
-          >
-            Delete
-          </button>
-        </li>
+        <VitalItem key={v.id} vital={v} onEdit={onEdit} onDelete={onDelete} />
       ))}
     </ul>
   )
