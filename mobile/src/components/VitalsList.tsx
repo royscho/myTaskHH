@@ -1,18 +1,21 @@
-import { FlatList, View, Text, TouchableOpacity, StyleSheet } from 'react-native'
+import { FlatList, View, Text, TouchableOpacity, StyleSheet, Alert, RefreshControl } from 'react-native'
 import { Vital } from '../types'
 
 interface Props {
   vitals: Vital[]
   onDelete: (id: number) => void
   onEdit: (vital: Vital) => void
+  onRefresh: () => void
+  refreshing: boolean
 }
 
-export function VitalsList({ vitals, onDelete, onEdit }: Props) {
-  if (!vitals.length) return <Text style={s.empty}>No records yet.</Text>
+export function VitalsList({ vitals, onDelete, onEdit, onRefresh, refreshing }: Props) {
   return (
     <FlatList
       data={vitals}
       keyExtractor={v => String(v.id)}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+      ListEmptyComponent={<Text style={s.empty}>No records yet.</Text>}
       renderItem={({ item: v }) => (
         <View style={s.row}>
           <Text style={s.label}>{v.label}</Text>
@@ -22,8 +25,16 @@ export function VitalsList({ vitals, onDelete, onEdit }: Props) {
             <TouchableOpacity onPress={() => onEdit(v)} style={s.btn}>
               <Text>Edit</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => onDelete(v.id)} style={s.btn}>
-              <Text style={{ color: 'red' }}>Delete</Text>
+            <TouchableOpacity
+              onPress={() =>
+                Alert.alert('Delete', 'Are you sure?', [
+                  { text: 'Cancel', style: 'cancel' },
+                  { text: 'Delete', style: 'destructive', onPress: () => onDelete(v.id) },
+                ])
+              }
+              style={s.btn}
+            >
+              <Text style={s.deleteText}>Delete</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -33,10 +44,11 @@ export function VitalsList({ vitals, onDelete, onEdit }: Props) {
 }
 
 const s = StyleSheet.create({
-  empty:   { textAlign: 'center', marginTop: 32, color: '#888' },
-  row:     { padding: 12, borderBottomWidth: 1, borderBottomColor: '#eee' },
-  label:   { fontWeight: 'bold' },
-  notes:   { color: '#666', fontSize: 12 },
-  actions: { flexDirection: 'row', marginTop: 4 },
-  btn:     { marginRight: 12 },
+  empty:      { textAlign: 'center', marginTop: 32, color: '#888' },
+  row:        { padding: 12, borderBottomWidth: 1, borderBottomColor: '#eee' },
+  label:      { fontWeight: 'bold' },
+  notes:      { color: '#666', fontSize: 12 },
+  actions:    { flexDirection: 'row', marginTop: 4 },
+  btn:        { marginRight: 12 },
+  deleteText: { color: 'red' },
 })

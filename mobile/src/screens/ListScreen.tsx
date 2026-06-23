@@ -12,7 +12,7 @@ type Nav = NativeStackNavigationProp<RootStackParamList, 'List'>
 
 export function ListScreen() {
   const nav = useNavigation<Nav>()
-  const { data, remove } = useVitals()
+  const { data, remove, refetch, isLoading } = useVitals()
   const [search, setSearch] = useState('')
 
   const filtered  = search ? filterByNotes(data, search) : data
@@ -36,6 +36,8 @@ export function ListScreen() {
         vitals={formatted}
         onEdit={vital => nav.navigate('Form', { vital })}
         onDelete={id => remove.mutate(id)}
+        onRefresh={refetch}
+        refreshing={isLoading === true}
       />
     </View>
   )
