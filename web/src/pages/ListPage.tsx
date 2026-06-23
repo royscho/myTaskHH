@@ -19,7 +19,7 @@ export function ListPage({ onAdd, onEdit }: Props) {
   if (loading) return <p>Loading...</p>
   if (error)   return <div><p style={{ color: 'red' }}>{error}</p><button onClick={() => void fetchAll()}>Retry</button></div>
 
-  const filtered  = filterByNotes(data, search)
+  const filtered  = search ? filterByNotes(data, search) : data
   const sorted    = sortVitals(filtered, sortBy, order)
   const formatted = formatVitals(sorted)
   const stats     = computeStats(data)
