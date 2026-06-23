@@ -1,45 +1,27 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { NavigationContainer } from '@react-navigation/native'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Vital } from './src/types'
+import { ListScreen } from './src/screens/ListScreen'
+import { FormScreen } from './src/screens/FormScreen'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+export type RootStackParamList = {
+  List: undefined
+  Form: { vital?: Vital }
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+const Stack = createNativeStackNavigator<RootStackParamList>()
+const qc = new QueryClient()
 
+export default function App() {
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
+    <QueryClientProvider client={qc}>
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName="List">
+          <Stack.Screen name="List" component={ListScreen} options={{ title: 'Heart Vitals' }} />
+          <Stack.Screen name="Form" component={FormScreen} options={{ title: 'Vital' }} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </QueryClientProvider>
+  )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
