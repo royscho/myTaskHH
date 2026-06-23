@@ -55,9 +55,7 @@ export function VitalsForm({ initial = null, onSubmit, onCancel }: Props) {
         <TextInput style={s.input} value={form.notes} onChangeText={set('notes')} maxLength={500} />
       </View>
       <Button title="Save" onPress={handleSubmit} />
-      <View style={{ marginTop: 8 }}>
-        <Button title="Cancel" onPress={onCancel} color="#888" />
-      </View>
+      <Button title="Cancel" onPress={onCancel} color="#888" />
     </View>
   )
 }
