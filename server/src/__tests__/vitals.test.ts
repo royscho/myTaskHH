@@ -16,7 +16,12 @@ describe('POST /api/vitals', () => {
       .post('/api/vitals')
       .send({ bpm: 72, systolic: 120, diastolic: 80, notes: 'test' })
     expect(res.status).toBe(201)
-    expect(res.body.data).toMatchObject({ bpm: 72, systolic: 120, diastolic: 80, notes: 'test' })
+    expect(res.body.data).toMatchObject({
+      bpm: 72,
+      systolic: 120,
+      diastolic: 80,
+      notes: 'test',
+    })
     expect(typeof res.body.data.id).toBe('number')
   })
 

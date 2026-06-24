@@ -1,5 +1,12 @@
 import { Router } from 'express'
-import { getAll, getOne, create, update, remove, getStats } from '../controllers/vitals'
+import {
+  getAll,
+  getOne,
+  create,
+  update,
+  remove,
+  getStats,
+} from '../controllers/vitals'
 import { validateVital } from '../middleware/validate'
 
 const router = Router()

@@ -9,9 +9,30 @@ import {
 import { Vital } from '../types'
 
 const VITALS: Vital[] = [
-  { id: 1, bpm: 60, systolic: 110, diastolic: 70, notes: 'morning walk', recorded_at: '2026-01-01T08:00:00' },
-  { id: 2, bpm: 80, systolic: 130, diastolic: 85, notes: null,            recorded_at: '2026-01-02T08:00:00' },
-  { id: 3, bpm: 72, systolic: 120, diastolic: 80, notes: 'after coffee',  recorded_at: '2026-01-03T08:00:00' },
+  {
+    id: 1,
+    bpm: 60,
+    systolic: 110,
+    diastolic: 70,
+    notes: 'morning walk',
+    recorded_at: '2026-01-01T08:00:00',
+  },
+  {
+    id: 2,
+    bpm: 80,
+    systolic: 130,
+    diastolic: 85,
+    notes: null,
+    recorded_at: '2026-01-02T08:00:00',
+  },
+  {
+    id: 3,
+    bpm: 72,
+    systolic: 120,
+    diastolic: 80,
+    notes: 'after coffee',
+    recorded_at: '2026-01-03T08:00:00',
+  },
 ]
 
 describe('filterByBpm', () => {
@@ -36,10 +57,14 @@ describe('filterByNotes', () => {
 
 describe('sortVitals', () => {
   it('sorts by bpm ascending', () => {
-    expect(sortVitals(VITALS, 'bpm', 'asc').map(v => v.bpm)).toEqual([60, 72, 80])
+    expect(sortVitals(VITALS, 'bpm', 'asc').map(v => v.bpm)).toEqual([
+      60, 72, 80,
+    ])
   })
   it('sorts by bpm descending', () => {
-    expect(sortVitals(VITALS, 'bpm', 'desc').map(v => v.bpm)).toEqual([80, 72, 60])
+    expect(sortVitals(VITALS, 'bpm', 'desc').map(v => v.bpm)).toEqual([
+      80, 72, 60,
+    ])
   })
   it('does not mutate input', () => {
     const original = VITALS.map(v => v.id)

@@ -7,7 +7,7 @@ export const store = configureStore({
     [vitalsApi.reducerPath]: vitalsApi.reducer,
     ui: uiSlice.reducer,
   },
-  middleware: (getDefault) => getDefault().concat(vitalsApi.middleware),
+  middleware: getDefault => getDefault().concat(vitalsApi.middleware),
 })
 
 export type RootState = ReturnType<typeof store.getState>

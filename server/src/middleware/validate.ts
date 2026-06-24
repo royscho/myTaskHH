@@ -6,9 +6,9 @@ interface FieldRule {
 }
 
 const RULES: Record<string, FieldRule> = {
-  bpm:       { min: 30,  max: 250 },
-  systolic:  { min: 70,  max: 250 },
-  diastolic: { min: 40,  max: 150 },
+  bpm: { min: 30, max: 250 },
+  systolic: { min: 70, max: 250 },
+  diastolic: { min: 40, max: 150 },
 }
 
 export const validateVital: RequestHandler = (req, res, next) => {
@@ -20,7 +20,11 @@ export const validateVital: RequestHandler = (req, res, next) => {
       res.status(400).json({ error: `${field} is required`, field })
       return
     }
-    if (!Number.isInteger(val) || (val as number) < rule.min || (val as number) > rule.max) {
+    if (
+      !Number.isInteger(val) ||
+      (val as number) < rule.min ||
+      (val as number) > rule.max
+    ) {
       res.status(400).json({
         error: `${field} must be an integer between ${rule.min} and ${rule.max}`,
         field,
@@ -29,16 +33,26 @@ export const validateVital: RequestHandler = (req, res, next) => {
     }
   }
 
-  const { diastolic, systolic, notes } = body as { diastolic: number; systolic: number; notes?: unknown }
+  const { diastolic, systolic, notes } = body as {
+    diastolic: number
+    systolic: number
+    notes?: unknown
+  }
 
   if (diastolic >= systolic) {
-    res.status(400).json({ error: 'diastolic must be less than systolic', field: 'diastolic' })
+    res.status(400).json({
+      error: 'diastolic must be less than systolic',
+      field: 'diastolic',
+    })
     return
   }
 
   if (notes !== undefined && notes !== null) {
     if (typeof notes !== 'string' || notes.length > 500) {
-      res.status(400).json({ error: 'notes must be a string, max 500 chars', field: 'notes' })
+      res.status(400).json({
+        error: 'notes must be a string, max 500 chars',
+        field: 'notes',
+      })
       return
     }
   }

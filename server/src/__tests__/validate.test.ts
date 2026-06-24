@@ -25,7 +25,9 @@ describe('validateVital', () => {
     const { req, res, next } = mockReqRes({ ...valid, bpm: 10 })
     validateVital(req, res, next)
     expect(res.status).toHaveBeenCalledWith(400)
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ field: 'bpm' }))
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({ field: 'bpm' }),
+    )
     expect(next).not.toHaveBeenCalled()
   })
 
@@ -33,20 +35,30 @@ describe('validateVital', () => {
     const { req, res, next } = mockReqRes({ ...valid, bpm: 300 })
     validateVital(req, res, next)
     expect(res.status).toHaveBeenCalledWith(400)
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ field: 'bpm' }))
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({ field: 'bpm' }),
+    )
   })
 
   it('rejects diastolic >= systolic', () => {
-    const { req, res, next } = mockReqRes({ ...valid, diastolic: 120, systolic: 120 })
+    const { req, res, next } = mockReqRes({
+      ...valid,
+      diastolic: 120,
+      systolic: 120,
+    })
     validateVital(req, res, next)
     expect(res.status).toHaveBeenCalledWith(400)
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ field: 'diastolic' }))
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({ field: 'diastolic' }),
+    )
   })
 
   it('rejects notes over 500 chars', () => {
     const { req, res, next } = mockReqRes({ ...valid, notes: 'x'.repeat(501) })
     validateVital(req, res, next)
     expect(res.status).toHaveBeenCalledWith(400)
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ field: 'notes' }))
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({ field: 'notes' }),
+    )
   })
 })

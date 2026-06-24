@@ -2,9 +2,9 @@ import { Vital } from '../types'
 import { VitalItem } from './VitalItem'
 
 interface Props {
-  vitals:   Vital[]
+  vitals: Vital[]
   onDelete: (id: number) => void
-  onEdit:   (vital: Vital) => void
+  onEdit: (vital: Vital) => void
 }
 
 export function VitalsList({ vitals, onDelete, onEdit }: Props) {

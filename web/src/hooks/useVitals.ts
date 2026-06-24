@@ -13,9 +13,9 @@ interface UseVitalsResult {
 }
 
 export function useVitals(): UseVitalsResult {
-  const [data, setData]       = useState<Vital[]>([])
+  const [data, setData] = useState<Vital[]>([])
   const [loading, setLoading] = useState(false)
-  const [error, setError]     = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const fetchAll = async (): Promise<void> => {
     setLoading(true)
@@ -45,7 +45,9 @@ export function useVitals(): UseVitalsResult {
     await fetchAll()
   }
 
-  useEffect(() => { void fetchAll() }, [])
+  useEffect(() => {
+    void fetchAll()
+  }, [])
 
   return { data, loading, error, fetchAll, create, update, remove }
 }
