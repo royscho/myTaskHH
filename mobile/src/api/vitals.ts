@@ -9,26 +9,41 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     ...options,
   })
   if (!res.ok) {
-    const err = await res.json().catch(() => ({})) as { error?: string }
+    const err = (await res.json().catch(() => ({}))) as { error?: string }
     throw new Error(err.error ?? `HTTP ${res.status}`)
   }
   return res.json() as Promise<T>
 }
 
 export const getVitals = (params: Record<string, string> = {}) =>
-  request<{ data: Vital[]; count: number }>(`/vitals?${new URLSearchParams(params)}`)
+  request<{ data: Vital[]; count: number }>(
+    `/vitals?${new URLSearchParams(params)}`,
+  )
 
 export const getVital = (id: number) =>
   request<{ data: Vital }>(`/vitals/${id}`)
 
 export const createVital = (data: VitalBody) =>
-  request<{ data: Vital }>('/vitals', { method: 'POST', body: JSON.stringify(data) })
+  request<{ data: Vital }>('/vitals', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  })
 
 export const updateVital = (id: number, data: VitalBody) =>
-  request<{ data: Vital }>(`/vitals/${id}`, { method: 'PUT', body: JSON.stringify(data) })
+  request<{ data: Vital }>(`/vitals/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  })
 
 export const deleteVital = (id: number) =>
   request<{ message: string }>(`/vitals/${id}`, { method: 'DELETE' })
 
 export const getStats = () =>
-  request<{ data: { avgBpm: number | null; minBpm: number | null; maxBpm: number | null; count: number } }>('/vitals/stats')
+  request<{
+    data: {
+      avgBpm: number | null
+      minBpm: number | null
+      maxBpm: number | null
+      count: number
+    }
+  }>('/vitals/stats')

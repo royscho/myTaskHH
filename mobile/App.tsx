@@ -16,10 +16,18 @@ const qc = new QueryClient()
 export default function App() {
   return (
     <QueryClientProvider client={qc}>
-      <NavigationContainer >
-        <Stack.Navigator initialRouteName="List" >
-          <Stack.Screen name="List" component={ListScreen} options={{ title: 'Heart Vitals' }} />
-          <Stack.Screen name="Form" component={FormScreen} options={{ title: 'Vital' }} />
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName="List">
+          <Stack.Screen
+            name="List"
+            component={ListScreen}
+            options={{ title: 'Heart Vitals' }}
+          />
+          <Stack.Screen
+            name="Form"
+            component={FormScreen}
+            options={{ title: 'Vital' }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </QueryClientProvider>

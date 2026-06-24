@@ -41,5 +41,5 @@ export function FormScreen({ route, navigation }: Props) {
 
 const s = StyleSheet.create({
   container: { flex: 1 },
-  title:     { fontSize: 20, fontWeight: 'bold', padding: 16 },
+  title: { fontSize: 20, fontWeight: 'bold', padding: 16 },
 })

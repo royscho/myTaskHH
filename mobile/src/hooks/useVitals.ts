@@ -8,30 +8,31 @@ export function useVitals() {
 
   const query = useQuery({
     queryKey: ['vitals'],
-    queryFn:  () => getVitals().then(r => r.data),
+    queryFn: () => getVitals().then(r => r.data),
   })
 
   const create = useMutation({
     mutationFn: (data: VitalBody) => createVital(data),
-    onSuccess:  invalidate,
+    onSuccess: invalidate,
   })
 
   const update = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: VitalBody }) => updateVital(id, data),
-    onSuccess:  invalidate,
+    mutationFn: ({ id, data }: { id: number; data: VitalBody }) =>
+      updateVital(id, data),
+    onSuccess: invalidate,
   })
 
   const remove = useMutation({
     mutationFn: (id: number) => deleteVital(id),
-    onSuccess:  invalidate,
+    onSuccess: invalidate,
   })
 
   return {
-    data:      query.data ?? [],
+    data: query.data ?? [],
     isLoading: query.isLoading,
-    isError:   query.isError,
-    error:     query.error,
-    refetch:   query.refetch,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
     create,
     update,
     remove,

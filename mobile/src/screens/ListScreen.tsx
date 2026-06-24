@@ -16,13 +16,19 @@ export function ListScreen() {
   const { data, remove, refetch, isLoading } = useVitals()
   const [search, setSearch] = useState('')
 
-  const filtered  = useMemo(() => search ? filterByNotes(data, search) : data, [data, search])
+  const filtered = useMemo(
+    () => (search ? filterByNotes(data, search) : data),
+    [data, search],
+  )
   const formatted = useMemo(() => formatVitals(filtered), [filtered])
-  const stats     = useMemo(() => computeStats(data), [data])
+  const stats = useMemo(() => computeStats(data), [data])
 
-  const handleEdit   = useCallback((vital: Vital) => nav.navigate('Form', { vital }), [nav])
+  const handleEdit = useCallback(
+    (vital: Vital) => nav.navigate('Form', { vital }),
+    [nav],
+  )
   const handleDelete = useCallback((id: number) => remove.mutate(id), [remove])
-  const handleAdd    = useCallback(() => nav.navigate('Form', {}), [nav])
+  const handleAdd = useCallback(() => nav.navigate('Form', {}), [nav])
 
   return (
     <View style={s.container}>
@@ -50,6 +56,12 @@ export function ListScreen() {
 
 const s = StyleSheet.create({
   container: { flex: 1, padding: 12 },
-  search:    { borderWidth: 1, borderColor: '#ccc', borderRadius: 6, padding: 8, marginBottom: 8 },
-  addBtn:    { marginBottom: 8 },
+  search: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 6,
+    padding: 8,
+    marginBottom: 8,
+  },
+  addBtn: { marginBottom: 8 },
 })
