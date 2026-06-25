@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useMemo, useEffect } from 'react'
 import { View, Button, TextInput, StyleSheet } from 'react-native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { useNavigation } from '@react-navigation/native'
@@ -15,10 +15,16 @@ export function ListScreen() {
   const nav = useNavigation<Nav>()
   const { data, remove, refetch, isLoading } = useVitals()
   const [search, setSearch] = useState('')
+  const [debouncedSearch, setDebouncedSearch] = useState('')
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search), 300)
+    return () => clearTimeout(t)
+  }, [search])
 
   const filtered = useMemo(
-    () => (search ? filterByNotes(data, search) : data),
-    [data, search],
+    () => (debouncedSearch ? filterByNotes(data, debouncedSearch) : data),
+    [data, debouncedSearch],
   )
   const formatted = useMemo(() => formatVitals(filtered), [filtered])
   const stats = useMemo(() => computeStats(data), [data])
